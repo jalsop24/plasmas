@@ -6,7 +6,11 @@ from .potentials import Potential
 
 
 class Output(Protocol):
-    def write(self, t: float, particle: Particle) -> None: ...
+    def write(self, t: float, particle: Particle, total_energy: float) -> None: ...
+
+
+def kinetic_energy(particle: Particle) -> float:
+    return 0.5 * particle.m * particle.v**2
 
 
 @dataclass
@@ -32,4 +36,7 @@ class Engine:
         self._t += dt
 
     def _write_state(self) -> None:
-        self.output.write(self._t, self.particle)
+        total_energy = kinetic_energy(self.particle) + self.potential.energy(
+            self.particle
+        )
+        self.output.write(self._t, self.particle, total_energy=total_energy)

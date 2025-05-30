@@ -18,8 +18,8 @@ def main():
             output=output,
         )
 
-        n_steps = 100
-        dt = 0.1
+        n_steps = 1000
+        dt = 0.01
         engine.run(n_steps=n_steps, dt=dt)
 
 
