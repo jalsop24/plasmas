@@ -20,13 +20,17 @@ class Config:
     potential: Potential
 
 
-def read_config(config_path: str) -> Config:
+def read_config_from_json(config_path: str) -> Config:
     with open(config_path, "rb") as f:
         config_data = json.load(f)
 
     if not isinstance(config_data, dict):
         raise InvalidConfigError("Configuration file must be a JSON object.")
 
+    return read_config_from_dict(config_data)
+
+
+def read_config_from_dict(config_data: dict) -> Config:
     if "particle" not in config_data or "potential" not in config_data:
         raise InvalidConfigError(
             "Configuration file must contain 'particle' and 'potential' sections."

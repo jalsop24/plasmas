@@ -2,7 +2,7 @@ import click
 
 from plasmas.engine import Engine
 from plasmas.outputs import CsvOutput
-from plasmas.config import read_config
+from plasmas.config import read_config_from_json
 
 
 @click.command()
@@ -18,7 +18,7 @@ from plasmas.config import read_config
     help="Path to the output CSV file.",
 )
 def main(config_path: str, output: str):
-    config = read_config(config_path)
+    config = read_config_from_json(config_path)
     print(f"Running simulation with config: {config}")
 
     with open(output, "w", newline="") as f:
