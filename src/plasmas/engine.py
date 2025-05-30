@@ -35,8 +35,8 @@ class Engine:
 
         self._t += dt
 
+    def total_energy(self) -> float:
+        return kinetic_energy(self.particle) + self.potential.energy(self.particle)
+
     def _write_state(self) -> None:
-        total_energy = kinetic_energy(self.particle) + self.potential.energy(
-            self.particle
-        )
-        self.output.write(self._t, self.particle, total_energy=total_energy)
+        self.output.write(self._t, self.particle, total_energy=self.total_energy())
