@@ -12,11 +12,17 @@ def animate(records: list[Record]) -> animation.FuncAnimation:
 
     t = np.array([record.t for record in records])
     x = np.array([record.particle.x for record in records])
+    x_max = max(abs(min(x)), abs(max(x))) * 1.1
     v0 = records[0].particle.v
 
-    scat = ax.scatter(t[0], x[0], c="b", s=5, label=f"v0 = {v0} m/s")
+    scat = ax.scatter(t[0], x[0], c="b", s=2, label=f"v0 = {v0} m/s\nx0 = {x[0]} m")
 
-    ax.set(xlim=[0, max(t)], ylim=[min(x), max(x)], xlabel="t", ylabel="x")
+    ax.set(
+        xlim=[0, max(t)],
+        ylim=[-x_max, x_max],
+        xlabel="t",
+        ylabel="x",
+    )
     ax.legend()
 
     def update(frame: int) -> tuple:
