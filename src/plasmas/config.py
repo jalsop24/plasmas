@@ -68,6 +68,8 @@ def parse_potential(potential_data: dict) -> Potential:
             try:
                 return SpringPotential(**params)
             except TypeError as e:
-                raise InvalidConfigError(f"Invalid parameters for SpringPotential: {e}")
+                raise InvalidConfigError(
+                    f"Invalid parameters for SpringPotential: {e}"
+                ) from e
         case _:
             raise InvalidConfigError("Potential data must contain 'type'.")
