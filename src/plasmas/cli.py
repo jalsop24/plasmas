@@ -19,7 +19,7 @@ from plasmas.config import read_config_from_json
 )
 def main(config_path: str, output: str):
     config = read_config_from_json(config_path)
-    print(f"Running simulation with config: {config}")
+    click.echo(f"Running simulation with config: {config}")
 
     with open(output, "w", newline="") as f:
         csv_output = CsvOutput(f)
