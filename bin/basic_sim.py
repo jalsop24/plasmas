@@ -1,26 +1,39 @@
+import click
+
 from plasmas.engine import Engine
-from plasmas.models import Particle
 from plasmas.outputs import CsvOutput
-from plasmas.potentials import SpringPotential
-
-OUTPUT_PATH = "./output/basic.csv"
+from plasmas.config import read_config
 
 
-def main():
-    print("Hello from plasmas!")
+@click.command()
+@click.option(
+    "--config-path",
+    type=click.Path(exists=True, dir_okay=False),
+    help="Path to the configuration file.",
+)
+@click.option(
+    "--output",
+    type=click.Path(exists=False, writable=True, dir_okay=False),
+    default="output.csv",
+    help="Path to the output CSV file.",
+)
+def main(config_path: str, output: str):
+    config = read_config(config_path)
+    print(f"Running simulation with config: {config}")
 
-    with open(OUTPUT_PATH, "w", newline="") as f:
-        output = CsvOutput(f)
-        particle = Particle(x=0.0, v=1.0)
+    with open(output, "w", newline="") as f:
+        csv_output = CsvOutput(f)
+
         engine = Engine(
-            particle=particle,
-            potential=SpringPotential(),
-            output=output,
+            particle=config.particle,
+            potential=config.potential,
+            output=csv_output,
         )
 
-        n_steps = 1000
-        dt = 0.01
-        engine.run(n_steps=n_steps, dt=dt)
+        engine.run(
+            n_steps=config.n_steps,
+            dt=config.dt,
+        )
 
 
 if __name__ == "__main__":
