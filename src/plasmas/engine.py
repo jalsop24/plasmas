@@ -1,12 +1,8 @@
 from dataclasses import dataclass, field
-from typing import Protocol
 
 from .models import Particle
 from .potentials import Potential
-
-
-class Output(Protocol):
-    def write(self, t: float, particle: Particle, total_energy: float) -> None: ...
+from .outputs import Output
 
 
 def kinetic_energy(particle: Particle) -> float:

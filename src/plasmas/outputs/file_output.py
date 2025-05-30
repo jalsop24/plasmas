@@ -1,8 +1,9 @@
 import csv
 from io import TextIOWrapper
 
-from .engine import Output
-from .models import Particle
+from plasmas.models import Particle
+
+from .protocol import Output
 
 
 class CsvOutput(Output):

@@ -1,6 +1,6 @@
 from plasmas.engine import Engine
 from plasmas.models import Particle
-from plasmas.file_output import CsvOutput
+from plasmas.outputs import CsvOutput
 from plasmas.potentials import SpringPotential
 
 OUTPUT_PATH = "./output/basic.csv"
