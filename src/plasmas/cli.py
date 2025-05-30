@@ -34,7 +34,3 @@ def main(config_path: str, output: str):
             n_steps=config.n_steps,
             dt=config.dt,
         )
-
-
-if __name__ == "__main__":
-    main()
