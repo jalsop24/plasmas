@@ -30,11 +30,13 @@ def animate(records: list[Record]) -> animation.FuncAnimation:
 
         return (scat,)
 
+    dt = t[1] - t[0]
+
     return animation.FuncAnimation(
         fig=fig,
         func=update,
         frames=len(records),
-        interval=10,
+        interval=1000 * dt,
     )
 
 
