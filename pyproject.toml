@@ -4,7 +4,12 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = ["click>=8.2.1", "matplotlib>=3.10.3", "numpy>=2.2.6"]
+dependencies = [
+    "click>=8.2.1",
+ "matplotlib>=3.10.3",
+ "msgspec>=0.20.0",
+ "numpy>=2.2.6",
+]
 
 [project.scripts]
 plasmas = "plasmas.cli:group"

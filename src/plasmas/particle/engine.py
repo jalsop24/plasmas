@@ -1,8 +1,19 @@
 from dataclasses import dataclass, field
 
 from .models import Particle
-from .potentials import Potential
-from .outputs import Output
+from ..potentials import Potential, SpringPotential
+from ..outputs import Output
+
+
+@dataclass
+class Config:
+    """Configuration for the simulation."""
+
+    dt: float
+    n_steps: int
+
+    particle: Particle
+    potential: SpringPotential
 
 
 def kinetic_energy(particle: Particle) -> float:
@@ -19,15 +30,25 @@ class State:
 class Engine:
     particle: Particle
     potential: Potential
-    output: Output
+    n_steps: int
+    dt: float
 
     _t: float = field(default=0.0, init=False)
 
-    def run(self, n_steps: int, dt: float) -> None:
-        self._write_state()
-        for _ in range(n_steps):
-            self._step(dt)
-            self._write_state()
+    @classmethod
+    def from_config(cls, config: Config) -> "Engine":
+        return cls(
+            particle=config.particle,
+            potential=config.potential,
+            n_steps=config.n_steps,
+            dt=config.dt,
+        )
+
+    def run(self, output: Output) -> None:
+        self._write_state(output)
+        for _ in range(self.n_steps):
+            self._step(self.dt)
+            self._write_state(output)
 
     def _step(self, dt: float) -> None:
         self.particle.x += self.particle.v * dt
@@ -40,8 +61,8 @@ class Engine:
     def total_energy(self) -> float:
         return kinetic_energy(self.particle) + self.potential.energy(self.particle)
 
-    def _write_state(self) -> None:
-        self.output.write(
+    def _write_state(self, output: Output) -> None:
+        output.write(
             self._t,
             state=State(
                 particle=self.particle,

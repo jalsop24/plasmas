@@ -4,7 +4,7 @@ from matplotlib import animation
 from matplotlib import pyplot as plt
 import numpy as np
 
-from plasmas.models import Particle, Record
+from plasmas.particle.models import Particle, Record
 
 
 def animate(records: list[Record]) -> animation.FuncAnimation:

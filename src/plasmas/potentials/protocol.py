@@ -1,5 +1,5 @@
 from typing import Protocol
-from plasmas.models import Particle
+from plasmas.particle.models import Particle
 
 
 class Potential(Protocol):

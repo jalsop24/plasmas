@@ -1,4 +1,4 @@
-from plasmas.models import Particle
+from plasmas.particle.models import Particle
 from dataclasses import dataclass
 
 
