@@ -19,17 +19,22 @@ group = click.Group()
 @click.option(
     "--output",
     type=click.Path(exists=False, writable=True, dir_okay=False),
-    default="output/data.csv",
+    default=None,
     help="Path to the output CSV file.",
 )
-def simulate(config_path: str, output: str):
-    engine = read_config_from_json(Path(config_path))
-    click.echo(f"Running simulation with config: {engine}")
+def simulate(config_path: str, output: str | None):
+    simulation = read_config_from_json(Path(config_path))
+    click.echo(f"Running simulation: {simulation}")
 
-    with open(output, "w", newline="") as f:
+    if output is None:
+        output_path = Path("output") / f"{simulation.engine_type.value}_data.csv"
+    else:
+        output_path = Path(output)
+
+    with open(output_path, "w", newline="") as f:
         csv_output = CsvOutput(f)
 
-        engine.run(csv_output)
+        simulation.engine.run(csv_output)
 
 
 @group.command(name="animation")
