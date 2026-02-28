@@ -46,5 +46,9 @@ def simulate(config_path: str, output: str | None):
 )
 def show_animation(input: str) -> None:
     fields, records = read_records(input)
-    _ = animate(fields=fields, records=records)
+    _ = animate(
+        fields=fields,
+        records=records,
+        idx=1,
+    )
     plt.show()

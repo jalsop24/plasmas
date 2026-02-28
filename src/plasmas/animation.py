@@ -5,25 +5,29 @@ from matplotlib import pyplot as plt
 import numpy as np
 
 
-def animate(fields: list[str], records: list[list[float]]) -> animation.FuncAnimation:
+def animate(
+    fields: list[str],
+    records: list[list[float]],
+    idx: int = 1,
+) -> animation.FuncAnimation:
     fig, ax = plt.subplots()
 
     t = np.array([record[0] for record in records])
-    x = np.array([record[1] for record in records])
+    x = np.array([record[idx] for record in records])
 
     x_max = max(x)
     x_min = min(x)
 
     print(f"{x_min = }, {x_max = }")
 
-    scat = ax.scatter(t[0], x[0], c="b", s=2, label=f"{fields[1]}_0 = {x[0]}")
+    scat = ax.scatter(t[0], x[0], c="b", s=2, label=f"{fields[idx]}_0 = {x[0]}")
 
     delta = 0.1 * (x_max - x_min)
     ax.set(
         xlim=[0, max(t)],
         ylim=[x_min - delta, x_max + delta],
         xlabel="t",
-        ylabel=fields[1],
+        ylabel=fields[idx],
     )
     ax.legend()
 
