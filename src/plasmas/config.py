@@ -3,6 +3,8 @@ from typing import Protocol
 
 from msgspec import Struct, Raw
 
+from plasmas.outputs import Output
+
 
 class EngineType(Enum):
     PARTICLE = "particle"
@@ -19,4 +21,4 @@ class Engine[T](Protocol):
     @classmethod
     def from_config(cls, config: T) -> "Engine": ...
 
-    def run(self, output) -> None: ...
+    def run(self, output: Output) -> None: ...
