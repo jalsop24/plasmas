@@ -5,6 +5,8 @@ import numpy as np
 
 @dataclass(frozen=True)
 class Config:
+    n_steps: int
+
     R0: float = 0.2
     "Initial radius of plasma (m)"
 

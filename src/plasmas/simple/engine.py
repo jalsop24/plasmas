@@ -13,16 +13,6 @@ eV = 1.602176634e-19
 Efusion = 17.6e6 * eV  # J per D-T reaction
 
 
-DEFAULT_CONFIG = Config(
-    R0=0.2,
-    n0=5e20,
-    T0=1e3 * eV,
-    compression=0.6,
-    frequency=3_000,
-    B0=1.0,
-)
-
-
 @dataclass
 class State:
     time: float
@@ -37,8 +27,10 @@ class State:
 @dataclass
 class ZeroDimensionalPlasma:
     config: Config
-    n_steps: int
-    output: Output
+
+    @classmethod
+    def from_config(cls, config: Config) -> "ZeroDimensionalPlasma":
+        return cls(config=config)
 
     def R(self, t: float):
         return self.config.R0 * (
@@ -60,9 +52,9 @@ class ZeroDimensionalPlasma:
         sigma_v = self.fusion_reactivity(T)
         return n**2 * sigma_v * Efusion
 
-    def run(self):
+    def run(self, output: Output):
         t_max = 1 / self.config.frequency
-        t = np.linspace(0, t_max, self.n_steps)
+        t = np.linspace(0, t_max, self.config.n_steps)
 
         for ti in t:
             R = self.R(ti)
@@ -82,7 +74,7 @@ class ZeroDimensionalPlasma:
                 b_energy=calc_magnetic_energy(B, V),
                 power_density=self.fusion_power_density(n, T) * V,
             )
-            self.output.write(t=ti, state=state)
+            output.write(t=ti, state=state)
 
 
 def calc_magnetic_energy(B: float, V: float):

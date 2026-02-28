@@ -2,16 +2,8 @@ from pathlib import Path
 
 import msgspec
 
-from plasmas.config import EngineConfig, EngineType, Engine
-from plasmas.particle import Engine as ParticleEngine, Config as ParticleConfig
-from plasmas.registry import Registry
-
-registry = Registry()
-registry.register_engine(
-    EngineType.PARTICLE,
-    engine_class=ParticleEngine,
-    config_class=ParticleConfig,
-)
+from plasmas.config import Engine, EngineConfig
+from plasmas.engines import registry
 
 
 class InvalidConfigError(Exception):
