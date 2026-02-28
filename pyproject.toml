@@ -4,21 +4,14 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = [
-    "click>=8.2.1",
-    "matplotlib>=3.10.3",
-    "numpy>=2.2.6",
-]
+dependencies = ["click>=8.2.1", "matplotlib>=3.10.3", "numpy>=2.2.6"]
 
 [project.scripts]
-plasmas = "plasmas.cli:main"
+plasmas = "plasmas.cli:group"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [dependency-groups]
-dev = [
-    "pytest>=8.3.5",
-    "ruff>=0.11.12",
-]
+dev = ["pytest>=8.3.5", "ruff>=0.11.12"]

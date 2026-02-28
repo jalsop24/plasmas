@@ -1,11 +1,17 @@
 import click
+from matplotlib import pyplot as plt
 
+from plasmas.animation import animate, read_records
+from plasmas.config import read_config_from_json
 from plasmas.engine import Engine
 from plasmas.outputs import CsvOutput
-from plasmas.config import read_config_from_json
 
 
-@click.command()
+@click.group()
+def group() -> None: ...
+
+
+@group.command()
 @click.option(
     "--config-path",
     type=click.Path(exists=True, dir_okay=False),
@@ -17,7 +23,7 @@ from plasmas.config import read_config_from_json
     default="output.csv",
     help="Path to the output CSV file.",
 )
-def main(config_path: str, output: str):
+def simulate(config_path: str, output: str):
     config = read_config_from_json(config_path)
     click.echo(f"Running simulation with config: {config}")
 
@@ -34,3 +40,15 @@ def main(config_path: str, output: str):
             n_steps=config.n_steps,
             dt=config.dt,
         )
+
+
+@group.command(name="animation")
+@click.option(
+    "--input",
+    type=click.Path(exists=False, writable=True, dir_okay=False),
+    default="output.csv",
+    help="Path to the simulation data CSV file.",
+)
+def show_animation(input: str) -> None:
+    _ = animate(records=read_records(input))
+    plt.show()
