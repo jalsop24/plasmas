@@ -52,9 +52,11 @@ class ZeroDimensionalPlasma:
         sigma_v = self.fusion_reactivity(T)
         return n**2 * sigma_v * Efusion
 
-    def run(self, output: Output):
+    def run(self, output: Output[State]):
         t_max = 1 / self.config.frequency
         t = np.linspace(0, t_max, self.config.n_steps)
+
+        output.set_state(State)
 
         for ti in t:
             R = self.R(ti)

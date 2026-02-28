@@ -46,6 +46,7 @@ class Engine:
         )
 
     def run(self, output: Output) -> None:
+        output.set_state(State)
         self._write_state(output)
         for _ in range(self.n_steps):
             self._step(self.dt)
