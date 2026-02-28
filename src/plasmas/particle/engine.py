@@ -22,7 +22,8 @@ def kinetic_energy(particle: Particle) -> float:
 
 @dataclass
 class State:
-    particle: Particle
+    particle_x: float
+    particle_v: float
     total_energy: float
 
 
@@ -65,7 +66,8 @@ class Engine:
         output.write(
             self._t,
             state=State(
-                particle=self.particle,
+                particle_x=self.particle.x,
+                particle_v=self.particle.v,
                 total_energy=self.total_energy(),
             ),
         )
