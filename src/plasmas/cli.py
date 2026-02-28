@@ -7,9 +7,7 @@ from plasmas.animation import animate, read_records
 from plasmas.loader import read_config_from_json
 from plasmas.outputs import CsvOutput
 
-
-@click.group()
-def group() -> None: ...
+group = click.Group()
 
 
 @group.command()
@@ -21,7 +19,7 @@ def group() -> None: ...
 @click.option(
     "--output",
     type=click.Path(exists=False, writable=True, dir_okay=False),
-    default="output.csv",
+    default="output/data.csv",
     help="Path to the output CSV file.",
 )
 def simulate(config_path: str, output: str):
@@ -38,7 +36,7 @@ def simulate(config_path: str, output: str):
 @click.option(
     "--input",
     type=click.Path(exists=False, writable=True, dir_okay=False),
-    default="output.csv",
+    default="output/data.csv",
     help="Path to the simulation data CSV file.",
 )
 def show_animation(input: str) -> None:
