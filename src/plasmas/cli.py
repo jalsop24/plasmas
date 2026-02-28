@@ -45,5 +45,6 @@ def simulate(config_path: str, output: str | None):
     help="Path to the simulation data CSV file.",
 )
 def show_animation(input: str) -> None:
-    _ = animate(records=read_records(input))
+    fields, records = read_records(input)
+    _ = animate(fields=fields, records=records)
     plt.show()

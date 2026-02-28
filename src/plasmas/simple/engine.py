@@ -15,7 +15,6 @@ Efusion = 17.6e6 * eV  # J per D-T reaction
 
 @dataclass
 class State:
-    time: float
     temp: float
     density: float
     b_field: float
@@ -54,7 +53,7 @@ class ZeroDimensionalPlasma:
 
     def run(self, output: Output[State]):
         t_max = 1 / self.config.frequency
-        t = np.linspace(0, t_max, self.config.n_steps)
+        t = np.linspace(0, 2 * t_max, self.config.n_steps)
 
         output.set_state(State)
 
@@ -68,7 +67,6 @@ class ZeroDimensionalPlasma:
             V = 4 / 3 * np.pi * R**3
 
             state = State(
-                time=ti,
                 density=n,
                 temp=T,
                 b_field=B,
@@ -83,7 +81,7 @@ def calc_magnetic_energy(B: float, V: float):
     return B**2 / (2 * mu0) * V
 
 
-def stats(config: Config, simulation: Sequence[State]):
+def stats(config: Config, time: Sequence[float], simulation: Sequence[State]):
     peak_T = max(s.temp for s in simulation)
     peak_B = max(s.b_field for s in simulation)
 
@@ -91,7 +89,7 @@ def stats(config: Config, simulation: Sequence[State]):
     max_B_energy = max(s.b_energy for s in simulation)
     delta_U_B = max_B_energy - min_B_enery
 
-    t = np.array(s.time for s in simulation)
+    t = np.array(time)
     fusion_power = np.array(s.power_density for s in simulation)
     E_fusion = np.trapezoid(fusion_power, t)
 

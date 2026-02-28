@@ -4,24 +4,26 @@ from matplotlib import animation
 from matplotlib import pyplot as plt
 import numpy as np
 
-from plasmas.particle.models import Particle, Record
 
-
-def animate(records: list[Record]) -> animation.FuncAnimation:
+def animate(fields: list[str], records: list[list[float]]) -> animation.FuncAnimation:
     fig, ax = plt.subplots()
 
-    t = np.array([record.t for record in records])
-    x = np.array([record.particle.x for record in records])
-    x_max = max(abs(min(x)), abs(max(x))) * 1.1
-    v0 = records[0].particle.v
+    t = np.array([record[0] for record in records])
+    x = np.array([record[1] for record in records])
 
-    scat = ax.scatter(t[0], x[0], c="b", s=2, label=f"v0 = {v0} m/s\nx0 = {x[0]} m")
+    x_max = max(x)
+    x_min = min(x)
 
+    print(f"{x_min = }, {x_max = }")
+
+    scat = ax.scatter(t[0], x[0], c="b", s=2, label=f"{fields[1]}_0 = {x[0]}")
+
+    delta = 0.1 * (x_max - x_min)
     ax.set(
         xlim=[0, max(t)],
-        ylim=[-x_max, x_max],
+        ylim=[x_min - delta, x_max + delta],
         xlabel="t",
-        ylabel="x",
+        ylabel=fields[1],
     )
     ax.legend()
 
@@ -46,14 +48,15 @@ def animate(records: list[Record]) -> animation.FuncAnimation:
     )
 
 
-def read_records(file_path: str) -> list[Record]:
+def read_records(file_path: str) -> tuple[list[str], list[list[float]]]:
     records = []
     with open(file_path, "r", newline="", encoding="utf8") as f:
         reader = csv.reader(f)
-        for row in reader:
-            t, x, v, energy = map(float, row)
-            records.append(
-                Record(t=t, particle=Particle(x=x, v=v), total_energy=energy)
-            )
+        headers = next(reader)
+        print(headers)
 
-    return records
+        for row in reader:
+            fields = map(float, row)
+            records.append(list(fields))
+
+    return (headers, records)
